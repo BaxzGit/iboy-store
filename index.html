@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBOYY STORE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+/* --- Gaya Image Background (Posisi Optimal) --- */
+#bgImage {
+    position: fixed;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -100;
+    object-fit: cover;
+    display: block; /* Memastikan elemen gambar berperilaku seperti blok */
+}
+
+/* --- Gaya lama yang dimodifikasi (dipertahankan) --- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+/* Hapus background dari body agar video terlihat */
+body{color:#fff;text-align:center;overflow-x:hidden;}
+
+/* ========================================================= */
+/* PERBAIKAN NAVIGASI SECTION */
+section{
+    /* Halaman non-aktif akan berada di luar layar dan tidak terlihat */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s ease, visibility .4s;
+    
+    /* Atur default layout */
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+}
+
+section.active{
+    /* Halaman aktif akan muncul penuh */
+    opacity: 1;
+    visibility: visible;
+    position: relative; /* Kembali ke alur dokumen normal */
+    /* Halaman Home perlu dipusatkan */
+    justify-content: center; 
+}
+/* ========================================================= */
+
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* --- CONTAINER GLASS UNTUK HOME --- */
+.home-glass-box {
+    margin-top: 20px; /* Jarak dari profil img */
+    padding: 25px 20px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 20px;
+    
+    /* Efek Glassmorphism */
+    background: rgba(4, 18, 30, 0.4); /* Background sangat transparan */
+    backdrop-filter: blur(10px); /* Efek buram */
+    -webkit-backdrop-filter: blur(10px); /* Kompatibilitas browser */
+    
+    /* Border Neon */
+    border: 1px solid rgba(0, 200, 255, 0.3); 
+    box-shadow: 0 8px 32px 0 rgba(0, 200, 255, 0.1), 0 0 20px rgba(0, 200, 255, 0.3); /* Cahaya luar */
+}
+/* --- END GLASS CONTAINER --- */
+
+.profile-container{
+    /* Hapus margin-top yang lama, karena konten sudah di tengah */
+    margin-top: 0; 
+} 
+.profile-img{width:160px;height:160px;border-radius:50%;border:3px solid #00d8ff;box-shadow:0 0 35px #00d8ff;}
+
+/* --- GAYA Teks Home BARU (Di dalam Glass Box) --- */
+.main-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-top: 0; /* Margin dipindahkan ke home-glass-box */
+    text-transform: uppercase;
+    color: #00eaff;
+    text-shadow: 
+        0 0 8px #00c8ff,
+        0 0 16px #00c8ff; 
+    animation: fadeDown 1s ease-in-out;
+}
+.subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #ff4d4d;
+    margin-top: 5px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 6px #ff2e2e;
+}
+.verified-simple{
+    font-size:15px;
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    color: #00ffa8;
+    font-weight: 600;
+    text-shadow: 0 0 5px #00ffa8;
+}
+.verified-simple .tick{
+    background:#00d65f;
+    padding:4px 8px;
+    font-size:13px;
+    border-radius:50%;
+    color: #fff;
+    box-shadow: 0 0 5px #00d65f;
+}
+.desc-simple{
+    padding: 0; /* Hapus padding yang lama */
+    margin-top:15px;
+    font-size:14px;
+    opacity:1; 
+    color: #a8eaff;
+    font-weight: 400;
+    text-shadow: none; 
+}
+/* --- Akhir GAYA Teks Home BARU --- */
+
+button{width:85%;padding:14px;font-size:18px;border-radius:35px;margin-top:15px;border:none;cursor:pointer;transition:0.2s;}
+.btn-main{background:linear-gradient(90deg,#0097ff,#00eaff);font-weight:bold;box-shadow:0 0 15px #00bfff5e;}
+.btn-outline{background:transparent;border:2px solid #00c8ff;color:#00c8ff;}
+button:active{transform:scale(.92);filter:brightness(1.2)}
+
+/* ========================================================= */
+/* MODIFIKASI: Hapus background transparan di box */
+.box{
+    margin:75px 20px;
+    padding:22px;
+    border-radius:22px;
+    /* Ubah atau hapus background, saya ganti dengan background transparan sedikit */
+    background:rgba(4, 18, 30, 0.75); /* Sedikit transparan agar lebih terlihat */
+    border:1px solid #08334f;
+    box-shadow:0 0 25px #00374c inset;
+}
+/* ========================================================= */
+
+.box-title{color:#00eaff;font-size:27px;font-weight:700;margin-bottom:8px;}
+.box-text{color:#a8cfe7;font-size:15px;opacity:.9;line-height:1.6;margin-bottom:20px;}
+.tag{
+    display:inline-block;
+    margin:8px;
+    padding:14px 26px;
+    background:#03202b;
+    border:2px solid #00caff;
+    border-radius:30px;
+    color:#00eaff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.25s ease;
+    box-shadow:0 0 8px rgba(0,202,255,0.35);
+}
+.tag:hover{
+    background:#043342;
+    border-color:#00eaff;
+    color:#b9ffff;
+    box-shadow:0 0 14px rgba(0,202,255,0.6);
+    transform:scale(1.06);
+}
+.navbar{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#05101a;
+ display:flex;justify-content:space-around;
+ padding:12px 5px;
+ border-top:1px solid #0e283c;
+ backdrop-filter:blur(8px);
+ z-index: 999;
+}
+.nav-item{
+ color:#7faac4;
+ font-size:13px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:2px;
+ padding:10px 15px;
+ border-radius:15px;
+ cursor:pointer;
+ transition:0.2s;
+ position:relative;
+}
+.nav-item.active{
+ color:#00eaff;
+ background:#032435;
+ box-shadow:0 0 12px #00caff7a;
+ font-weight:600;
+ transform:scale(1.07);
+}
+.nav-item:active::after{
+ content:"";
+ position:absolute;
+ width:90%;
+ height:90%;
+ border-radius:14px;
+ background:#00eaff4d;
+ animation:ripple .4s ease;
+}
+.pay-btn:hover{
+    opacity:1;
+    box-shadow:0 0 15px #00d5ffaa;
+}
+.pay-btn:active{
+    transform:scale(.94);
+}
+/* Gaya Payment Popup */
+.payment-popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,.65);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    backdrop-filter:blur(8px);
+    z-index:999;
+    animation:fadeIn .45s ease;
+}
+@keyframes fadeIn{
+    from{opacity:0;} to{opacity:1;}
+}
+.payment-box{
+    background:rgba(5,18,28,0.95);
+    padding:28px;
+    width:90%;
+    max-width: 400px;
+    border-radius:20px;
+    border:2px solid #00eaff;
+    text-align:center;
+    box-shadow:0 0 45px #00eaff55;
+    animation:scaleIn .4s ease;
+    backdrop-filter:blur(15px);
+}
+@keyframes scaleIn {
+    from{transform:scale(.85);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+.payment-box img{
+    width:90%;
+    max-width: 250px;
+    border-radius:15px;
+    margin-bottom:20px;
+    border:3px solid #00ffa8;
+    box-shadow:0 0 25px #00ffa844;
+    cursor: zoom-in;
+}
+.paytext-label{
+    font-size:13px;
+    color:#7ee6ff;
+    margin-top:10px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+.paytext-value{
+    font-size:20px;
+    margin:0 0 15px;
+    color:#fff;
+    font-weight:700;
+    text-shadow: 0 0 5px #00caff;
+}
+.paytext-name{
+    font-size:16px;
+    margin-bottom:20px;
+    color:#a8eaff;
+}
+.copy-btn, .close-btn, .telegram-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap: 10px;
+    margin-top:12px;
+    padding:14px 20px;
+    border-radius:12px;
+    font-weight:700;
+    text-decoration:none;
+    font-size:16px;
+    letter-spacing:0.4px;
+    width:92%;
+    margin-left:auto;
+    margin-right:auto;
+    transition:all .22s ease;
+    border: none;
+    cursor: pointer;
+}
+.copy-btn{
+    background:#007bc4;
+    color:white;
+    box-shadow:0 4px 12px rgba(0,153,255,0.4);
+}
+.telegram-btn{
+    background:linear-gradient(135deg,#00aaff,#0077ff);
+    color:white;
+    box-shadow:0 4px 12px rgba(0,153,255,0.4);
+}
+.close-btn{
+    background:#032a36;
+    border:1px solid #009eb6;
+    color:#7ee6ff;
+    box-shadow:0 0 8px rgba(0, 158, 182, 0.4);
+}
+.copy-btn:hover, .telegram-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 18px #00aaffaa;
+    filter: brightness(1.1);
+}
+.close-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 15px #009eb6;
+}
+.copy-btn:active, .close-btn:active, .telegram-btn:active{
+    transform:scale(.95);
+}
+
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0, 200, 255, .15);
+    border:1px solid #00eaff88;
+    backdrop-filter:blur(12px);
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:15px;
+    color:#b7faff;
+    box-shadow:0 0 18px #00eaff55;
+    animation:toastAnim .6s ease;
+    z-index:9999;
+}
+@keyframes toastAnim {
+    0% { transform:translate(-50%,20px); opacity:0; }
+    50% { transform:translate(-50%,0px); opacity:1; }
+    100% { transform:translate(-50%,0px); opacity:1; }
+}
+.toast.hide{
+    animation:toastHide .4s ease forwards;
+}
+@keyframes toastHide {
+    to {
+        transform:translate(-50%,30px);
+        opacity:0;
+    }
+}
+@keyframes ripple{
+ from{transform:scale(.7);opacity:1;}
+ to{transform:scale(1.3);opacity:0;}
+}
+.social-buttons-column{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+    align-items: center;
+}
+.social-btn-column{
+    width: 85%;
+    background:#03202b;
+    border:1px solid #00caff;
+    color:#00eaff;
+    padding:12px 15px;
+    border-radius:35px;
+    font-size:16px;
+    text-decoration:none;
+    transition:.25s;
+    text-align:center;
+    box-shadow:0 0 15px #00eaff33;
+    font-weight:600;
+}
+.social-btn-column:hover{
+    background:#00caff;
+    color:#00131d;
+    box-shadow:0 0 20px #00eaffaa;
+    transform:translateY(-2px) scale(1.03);
+}
+.social-btn-column:active{
+    transform:scale(.92);
+    filter:brightness(1.2);
+}
+.product-card{
+    /* Ubah atau hapus background, saya ganti dengan background transparan sedikit */
+    background:rgba(3, 20, 31, 0.75); 
+    border:1px solid #08334f;
+    box-shadow:0 0 20px #00374c inset;
+    border-radius:20px;
+    padding:15px;
+    margin-bottom:18px;
+    text-align:center;
+    transition:0.3s;
+}
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #00caff44;
+}
+.product-img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:10px;
+}
+.product-name{
+    font-size:18px;
+    font-weight:700;
+    color:#00eaff;
+}
+.product-desc{
+    font-size:13px;
+    color:#9ed9ff;
+    margin:5px 0 10px;
+}
+.price{
+    font-size:17px;
+    font-weight:700;
+    color:#00ffa8;
+    margin-bottom:12px;
+}
+.add-cart, .buy-now, .view-cart{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    font-size:14px;
+    margin-top:6px;
+    cursor:pointer;
+    transition:.25s;
+}
+.add-cart{
+    background:#063242;
+    border:1px solid #00caff;
+    color:#00eaff;
+}
+.add-cart:hover{background:#00caff;color:#00222c;box-shadow:0 0 15px #00dbff;transform:scale(1.03);}
+.add-cart:active{transform:scale(.93);}
+.buy-now{
+    background:linear-gradient(90deg,#0097ff,#00eaff);
+    color:#001219;
+    font-weight:600;
+    box-shadow:0 0 12px #00caff8a;
+}
+.buy-now:active{transform:scale(.93);filter:brightness(1.2);}
+.view-cart{
+    background:#002c3d;
+    border:1px solid #00c8ff;
+    color:#00eaff;
+    font-weight:600;
+    margin-top:12px;
+}
+.view-cart:hover{background:#00c8ff;color:#00242e;box-shadow:0 0 15px #00dbff;}
+.view-cart:active{transform:scale(.92);}
+.cart-popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(9px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    animation:fadeIn .45s ease;
+}
+.cart-box{
+    width:85%;
+    background:rgba(6,22,32,0.85);
+    border:1px solid #0bd0ff65;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 0 25px #00eaff33;
+    text-align:center;
+    animation:scaleIn .35s ease;
+}
+.cart-box h2{
+    color:#00eaff;
+    font-size:22px;
+    margin-bottom:12px;
+    font-weight:700;
+}
+.cart-items{
+    max-height:220px;
+    overflow-y:auto;
+    margin-bottom:15px;
+    padding-right:5px;
+}
+.cart-btn{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:none;
+    border-radius:25px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    opacity:.9;
+    transition:.25s;
+}
+.close-cart{
+    background:#032a36;
+    border:1px solid #00caff;
+    color:#7ee6ff;
+}
+.checkout-btn{
+    background:linear-gradient(90deg,#0097ff,#00eaff);
+    color:#00151c;
+    box-shadow:0 0 20px #00d5ff66;
+}
+.cart-btn:hover{
+    opacity:1;
+    transform:scale(1.03);
+}
+.cart-btn:active{
+    transform:scale(.92);
+}
+.cart-item {
+  background: rgba(255,255,255,0.12);
+  padding: 12px;
+  border-radius: 14px;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.15);
+  animation: fadeIn .25s ease;
+}
+.cart-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+}
+.remove-btn {
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 0, 90, 0.75);
+  border: none;
+  color: #fff;
+  padding: 10px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.25s ease;
+  box-shadow: 0 0 8px rgba(255, 0, 90, 0.4);
+  backdrop-filter: blur(6px);
+}
+.remove-btn:hover {
+  background: rgba(255, 0, 120, 0.95);
+  box-shadow: 0 0 15px rgba(255, 0, 120, 0.8);
+  transform: scale(1.05);
+}
+.remove-btn:active {
+  transform: scale(0.9);
+  opacity: .7;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { transform: translateY(0); }
+}
+/* Gaya Loading BARU */
+#loading{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:#02070d;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+#loading h2{
+    color:#00c8ff;
+    font-size:20px; /* Sedikit dikecilkan agar terlihat keren */
+    margin-top:30px; 
+    font-weight:600; /* Sedikit diturunkan agar lebih modern */
+    text-shadow:0 0 10px #00c8ff,0 0 20px #0099ff; /* Shadow lebih halus */
+}
+.loader-new {
+  display: flex;
+  gap: 10px; 
+}
+
+.loader-dot {
+  width: 15px;
+  height: 15px;
+  background: #00c8ff;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite ease-in-out;
+  box-shadow: 0 0 10px #00c8ff, 0 0 20px #00c8ff;
+}
+
+.loader-dot:nth-child(1) { animation-delay: 0s; }
+.loader-dot:nth-child(2) { animation-delay: 0.2s; }
+.loader-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 20px #00c8ff, 0 0 40px #00c8ff;
+  }
+}
+
+/* Modal zoom image */
+.img-zoom-popup{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+    cursor:zoom-out;
+    animation:fadeIn 0.3s ease;
+}
+.img-zoom-popup img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+    box-shadow:0 0 30px #00eaff88;
+    animation:scaleIn 0.3s ease;
+}
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+@keyframes scaleIn{ from{transform:scale(0.85);} to{transform:scale(1);} }
+
+</style>
+</head>
+<body>
+
+<img src="https://files.catbox.moe/1xcuye.jpg" id="bgImage" alt="Background Image">
+
+
+<div id="loading">
+  <div class="loader-new">
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+    <div class="loader-dot"></div>
+  </div>
+  <h2 id="loadingText"></h2> 
+</div>
+
+<section id="home" class="active">
+<div class="profile-container">
+<img src="https://i.supaimg.com/e6711273-879f-4871-a84c-2beb1a006f01.jpg" class="profile-img">
+</div>
+<div class="home-glass-box">
+    <h1 class="main-title">IBOYY STORE</h1>
+    <h2 class="subtitle">✨ DIGITAL INNOVATION HUB ✨</h2>
+    <div class="verified-simple">Store Digital <span class="tick">✔</span></div>
+    <p class="desc-simple">Menghadirkan teknologi, inovasi, dan solusi digital modern.</p>
+</div>
+</section>
+
+<section id="about">
+<div class="box">
+<div class="box-title">About</div>
+<p class="box-text">Iboyy Store adalah platform inovasi digital berfokus pada AI, bot automation, dan teknologi modern.</p>
+<div class="tag">⚡ Inovasi</div><div class="tag">🤖 AI & Automation</div><div class="tag">🛠 Tools</div>
+</div><div style="height:110px;"></div>
+</section>
+
+<section id="shop">
+  <div class="box">
+    <div class="box-title">🛍 Produk</div>
+    <p class="box-text">Pilih layanan produk terbaik Anda</p>
+
+    <div class="product-card">
+      <img src="https://files.catbox.moe/q93fba.jpg" class="product-img">
+      <h3 class="product-name">Pterodactyl</h3>
+      <p class="product-desc">Panel untuk running bot</p>
+      <div class="price">Rp 5.000</div>
+      <button class="add-cart" onclick="addCart('Pterodactyl', '5.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Pterodactyl', '5.000')">⚡ Beli Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://files.catbox.moe/lnlsnn.jpg" class="product-img">
+      <h3 class="product-name">Ubot Via Panel</h3>
+      <p class="product-desc">Ubot untuk mempermudah pengguna</p>
+      <div class="price">Rp 15.000</div>
+      <button class="add-cart" onclick="addCart('Ubot Via Panel', '15.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Ubot Via Panel', '15.000')">⚡ Beli Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://i.supaimg.com/5d28a699-fd7d-4736-bbdd-fe07378b823a.jpg" class="product-img">
+      <h3 class="product-name">App prem am</h3>
+      <p class="product-desc">Dapatkan akses premium dengan mudah</p>
+      <div class="price">Rp 2.000</div>
+      <button class="add-cart" onclick="addCart('Ubot Via Panel', '15.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Ubot Via Panel', '2.000')">⚡ Beli Sekarang</button>
+    </div>
+ 
+     <div class="product-card">
+      <img src="https://i.supaimg.com/d8020973-ea74-42b8-ae47-825c0bdfa974.jpg" class="product-img">
+      <h3 class="product-name">app prem netflix</h3>
+      <p class="product-desc">Dapatkan akses premium murah</p>
+      <div class="price">Rp 15.000</div>
+      <button class="add-cart" onclick="addCart('Ubot Via Panel', '15.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Ubot Via Panel', '15.000')">⚡ Beli Sekarang</button>
+    </div>
+    
+     <div class="product-card">
+      <img src="https://i.supaimg.com/3810834e-6bd6-4b00-8666-953ab40cb67c.jpg" class="product-img">
+      <h3 class="product-name">Nokos indonesia</h3>
+      <p class="product-desc">Nokos wa</p>
+      <div class="price">Rp 6.000</div>
+      <button class="add-cart" onclick="addCart('Ubot Via Panel', '15.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Ubot Via Panel', '6.000')">⚡ Beli Sekarang</button>
+    </div>
+
+   
+     <div class="product-card">
+      <img src="https://i.supaimg.com/3810834e-6bd6-4b00-8666-953ab40cb67c.jpg" class="product-img">
+      <h3 class="product-name">Sorce code cpanel</h3>
+      <p class="product-desc">Ayo beralih ke website, sudah waktunya pakai, website untuk create panel dan mudah tanpa bot!,</p>
+      <div class="price">Rp 10.000</div>
+      <button class="add-cart" onclick="addCart('Ubot Via Panel', '15.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Ubot Via Panel', '10.000')">⚡ Beli Sekarang</button>
+    </div>
+    
+    <div class="product-card">
+      <img src="https://files.catbox.moe/ikpbl7.jpg" class="product-img">
+      <h3 class="product-name">Fix Code</h3>
+      <p class="product-desc">Memperbaiki code error</p>
+      <div class="price">Rp 5.000</div>
+      <button class="add-cart" onclick="addCart('Fix Code', '5.000')">🛒 Tambah Keranjang</button>
+      <button class="buy-now" onclick="orderTelegram('Fix Code', '5.000')">⚡ Beli Sekarang</button>
+    </div>
+
+    <button class="view-cart" onclick="viewCart()">🛒 Lihat Keranjang</button>
+  </div>
+</section>
+
+<section id="payment">
+<div class="box">
+<div class="box-title">Payment</div>
+<p class="box-text">Metode pembayaran:</p>
+
+<button class="tag" onclick="showPayment()">💸 Dana / QRIS</button>
+
+</div>
+<div style="height:110px;"></div>
+</section>
+
+<section id="social">
+<div class="box">
+<div class="box-title">Social Media</div>
+<p class="box-text">Silahkan Hubungi Kami:</p>
+
+<div class="social-buttons-column">
+    <a href="https://wa.me/6283109105308" target="_blank" class="social-btn-column">📲 Whatsapp</a>
+    <a href="bayuraya711@gmail.com" class="social-btn-column">✉️ Gmail</a>
+    <a href="https://t.me/Bayzu1" target="_blank" class="social-btn-column">📞 Telegram</a>
+</div>
+
+</div>
+<div style="height:110px;"></div>
+</section>
+
+<div class="navbar">
+<div class="nav-item active" onclick="showPage('home', this)">🏠<br>Home</div>
+<div class="nav-item" onclick="showPage('about', this)">👤<br>About</div>
+<div class="nav-item" onclick="showPage('shop', this)">🛒<br>Shop</div>
+<div class="nav-item" onclick="showPage('payment', this)">💳<br>Payment</div>
+<div class="nav-item" onclick="showPage('social', this)">☎️<br>Hubungi</div>
+</div>
+
+<script>
+
+function showPage(page, el){
+ // 1. Sembunyikan semua section
+ document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+ 
+ // 2. Tampilkan section yang dituju
+ document.getElementById(page).classList.add("active");
+ 
+ // 3. Atur status aktif pada navbar
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+ el.classList.add("active");
+}
+
+function showPayment(){
+    let pop = document.createElement("div");
+    pop.className = "payment-popup";
+    pop.innerHTML = `
+        <div class="payment-box">
+            <h3 style="color:#00eaff;margin-bottom:20px;font-size:24px;font-weight:700;text-shadow:0 0 10px #00eaff;">
+                <i class="fas fa-wallet" style="margin-right: 10px;"></i>
+                CHECKOUT PEMBAYARAN
+            </h3>
+
+            <img src="https://i.supaimg.com/9b689d9b-8d2a-4fdb-ad99-3e7a637a70b0.jpg" class="qris-img" onclick="zoomImage(this)">
+
+            <div class="paytext-label">Pilih Metode: DANA / QRIS</div>
+            <div class="paytext-value">Pembayaran Digital</div>
+            
+            <div class="paytext-label">Nomor Tujuan Dana</div>
+            <div class="paytext-value" id="danaNum">083109105308</div>
+            <div class="paytext-name">Atas Nama: A.M</div>
+
+            <button class="copy-btn" onclick="copyDana()">
+                <i class="fas fa-copy"></i>
+                COPY NOMOR DANA
+            </button>
+            <a href="https://t.me/Bayzu1"
+               target="_blank"
+               class="telegram-btn">
+               <i class="fab fa-telegram-plane"></i>
+               KIRIM BUKTI PEMBAYARAN
+            </a>
+            <button class="close-btn" onclick="closePay(this)">
+                <i class="fas fa-times"></i>
+                TUTUP
+            </button>
+        </div>
+    `;
+    document.body.appendChild(pop);
+}
+
+function zoomImage(img){
+    const zoomDiv = document.createElement('div');
+    zoomDiv.className = 'img-zoom-popup';
+    zoomDiv.innerHTML = `<img src="${img.src}" onclick="this.parentNode.remove()">`;
+    document.body.appendChild(zoomDiv);
+}
+
+function copyDana(){
+    const num = document.getElementById("danaNum").innerText;
+    navigator.clipboard.writeText(num);
+
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.innerText = "✅ Nomor Dana berhasil disalin";
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("hide"), 1800);
+    setTimeout(() => toast.remove(), 2300);
+}
+
+function closePay(el){
+    el.parentNode.parentNode.remove();
+}
+
+let cart = [];
+
+function addCart(name, price){
+    cart.push({name, price});
+    showToast(`✅ Berhasil menambahkan: ${name}`);
+}
+
+function viewCart(){
+    const popup=document.createElement("div");
+    popup.className="cart-popup";
+    popup.innerHTML=`
+        <div class="cart-box">
+            <h2>🛒 Keranjang</h2>
+            <div class="cart-items">
+                ${cart.length ? cart.map((c,i)=>`
+                    <div class="cart-item">
+                        <span>${c.name} - Rp ${c.price}</span>
+                        <button class="remove-btn" onclick="removeItem(${i})">❌ Hapus</button>
+                    </div>`).join("") : '<div class="cart-item">Keranjang kosong</div>'}
+            </div>
+            <button class="cart-btn checkout-btn" onclick="checkoutCart()">💳 Checkout</button>
+            <button class="cart-btn close-cart" onclick="this.parentNode.parentNode.remove()">Tutup</button>
+        </div>`;
+    document.body.appendChild(popup);
+}
+
+function removeItem(i){cart.splice(i,1);document.querySelector(".cart-popup").remove();viewCart();}
+
+function checkoutCart(){
+    document.querySelector(".cart-popup")?.remove();
+    if(cart.length === 0){
+        showToast("❌ Keranjang kosong!");
+        return;
+    }
+    showPayment();
+    cart = [];
+}
+
+function showToast(msg){
+    const t=document.createElement("div"); t.className="toast"; t.innerText=msg;
+    document.body.appendChild(t);
+    setTimeout(()=>t.classList.add("hide"),1800); setTimeout(()=>t.remove(),2300);
+}
+
+function orderTelegram(product, price){
+    const username="Bayzu1";
+    const text=`Halo kak, saya mau beli:\nProduk: *${product}*\nHarga: Rp *${price}*`;
+    window.open(`https://t.me/${username}?text=${text}`,"_blank");
+}
+
+// --- LOGIKA LOADING KEREN BARU ---
+const loadingMessages = [
+    "⚡ Mengakses Server Digital...",
+    "🤖 Memuat Inovasi Terbaru...",
+    "✨ Merangkai Kode Kecepatan Tinggi...",
+    "🚀 Menyiapkan Antarmuka Premium...",
+    "⚙️ Sinkronisasi Data Jaringan..."
+];
+
+function setRandomLoadingText() {
+    const textElement = document.getElementById("loadingText");
+    const randomIndex = Math.floor(Math.random() * loadingMessages.length);
+    textElement.innerText = loadingMessages[randomIndex];
+}
+
+window.addEventListener("load", ()=>{
+    setRandomLoadingText(); // Set teks saat halaman dimuat
+    setTimeout(()=>{
+        const loading = document.getElementById("loading");
+        loading.style.opacity = "0";
+        loading.style.transition = "opacity 0.5s ease";
+        setTimeout(()=>loading.remove(), 500);
+    }, 5000);
+});
+// --- AKHIR LOGIKA LOADING KEREN BARU ---
+</script>
+
+</body>
+</html>
